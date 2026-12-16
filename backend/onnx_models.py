@@ -8,6 +8,20 @@ import onnxruntime as ort
 from tokenizers import Tokenizer
 
 
+def _load_tokenizer(tok_path: str, max_length: int) -> Tokenizer:
+    tok = Tokenizer.from_file(tok_path)
+    if hasattr(tok, "enable_truncation"):
+        tok.enable_truncation(max_length=max_length)
+        tok.enable_padding(pad_id=0, pad_token="[PAD]")
+        return tok
+    # Support tokenizers >= 1.0 API if installed outside constraints
+    from tokenizers import Padding, Truncation
+
+    tok.truncation = Truncation(max_length=max_length, strategy="longest_first")
+    tok.padding = Padding(pad_id=0, pad_token="[PAD]")
+    return tok.compile() if hasattr(tok, "compile") else tok
+
+
 def _build_session(model_path: str) -> ort.InferenceSession:
     opts = ort.SessionOptions()
     opts.intra_op_num_threads = 2
@@ -32,9 +46,7 @@ class OnnxBiEncoder:
         tok_path = hf_hub_download(model_repo, "tokenizer.json")
         self._session = _build_session(model_path)
         self._input_names = {inp.name for inp in self._session.get_inputs()}
-        self._tokenizer = Tokenizer.from_file(tok_path)
-        self._tokenizer.enable_truncation(max_length=max_length)
-        self._tokenizer.enable_padding(pad_id=0, pad_token="[PAD]")
+        self._tokenizer = _load_tokenizer(tok_path, max_length)
 
     def encode(
         self,
@@ -85,9 +97,7 @@ class OnnxCrossEncoder:
         tok_path = hf_hub_download(model_repo, "tokenizer.json")
         self._session = _build_session(model_path)
         self._input_names = {inp.name for inp in self._session.get_inputs()}
-        self._tokenizer = Tokenizer.from_file(tok_path)
-        self._tokenizer.enable_truncation(max_length=max_length)
-        self._tokenizer.enable_padding(pad_id=0, pad_token="[PAD]")
+        self._tokenizer = _load_tokenizer(tok_path, max_length)
 
     def predict(
         self,
