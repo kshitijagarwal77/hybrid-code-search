@@ -1,0 +1,313 @@
+[
+  {
+    "query_id": "lex_01",
+    "query": "verify_webhook_signature sha256 max_skew_seconds",
+    "category": "lexical",
+    "relevances": {
+      "auth/webhooks.py::verify_webhook_signature": 2
+    }
+  },
+  {
+    "query_id": "lex_02",
+    "query": "X-RateLimit-Remaining Retry-After sliding window",
+    "category": "lexical",
+    "relevances": {
+      "resilience/rate_limiter.py::SlidingWindowCounter": 2
+    }
+  },
+  {
+    "query_id": "lex_03",
+    "query": "sign_jwt_hs256 ttl_seconds iat exp",
+    "category": "lexical",
+    "relevances": {
+      "auth/jwt_tokens.py::sign_jwt_hs256": 2
+    }
+  },
+  {
+    "query_id": "lex_04",
+    "query": "kahn_topological_sort indegree cycle detected",
+    "category": "lexical",
+    "relevances": {
+      "algorithms/graph_search.py::kahn_topological_sort": 2
+    }
+  },
+  {
+    "query_id": "lex_05",
+    "query": "compute_ndcg_at_k idcg log2",
+    "category": "lexical",
+    "relevances": {
+      "ml/evaluation_metrics.py::compute_ndcg_at_k": 2
+    }
+  },
+  {
+    "query_id": "lex_06",
+    "query": "useDebouncedSearch AbortController delayMs",
+    "category": "lexical",
+    "relevances": {
+      "frontend/useDebouncedSearch.ts::useDebouncedSearch": 2
+    }
+  },
+  {
+    "query_id": "lex_07",
+    "query": "BoundedConnectionPool LifoQueue acquire",
+    "category": "lexical",
+    "relevances": {
+      "storage/connection_pool.py::BoundedConnectionPool": 2
+    }
+  },
+  {
+    "query_id": "lex_08",
+    "query": "InMemoryDeadLetterQueue idempotency_key requeued",
+    "category": "lexical",
+    "relevances": {
+      "queue/worker_pool.py::InMemoryDeadLetterQueue": 2,
+      "queue/worker_pool.py::JobEnvelope": 1
+    }
+  },
+  {
+    "query_id": "lex_09",
+    "query": "dijkstra_shortest_paths heapq",
+    "category": "lexical",
+    "relevances": {
+      "algorithms/graph_search.py::dijkstra_shortest_paths": 2
+    }
+  },
+  {
+    "query_id": "lex_10",
+    "query": "EarlyStoppingMonitor patience val_loss",
+    "category": "lexical",
+    "relevances": {
+      "ml/training_loop.py::EarlyStoppingMonitor": 2
+    }
+  },
+  {
+    "query_id": "sem_01",
+    "query": "prevent thundering herd when multiple requests miss cache simultaneously",
+    "category": "semantic",
+    "relevances": {
+      "cache/lru_ttl.py::SingleFlightCoalescer": 2,
+      "docs/api_security.md::Protecting Downstream Services": 1
+    }
+  },
+  {
+    "query_id": "sem_02",
+    "query": "evict least recently used item in constant O(1) time with expiration",
+    "category": "semantic",
+    "relevances": {
+      "cache/lru_ttl.py::LRUCacheO1": 2
+    }
+  },
+  {
+    "query_id": "sem_03",
+    "query": "stop sending traffic and fail fast when an external service keeps failing",
+    "category": "semantic",
+    "relevances": {
+      "resilience/circuit_breaker.py::CircuitBreaker": 2,
+      "docs/api_security.md::Protecting Downstream Services": 1
+    }
+  },
+  {
+    "query_id": "sem_04",
+    "query": "avoid synchronized retry storms using randomized wait intervals",
+    "category": "semantic",
+    "relevances": {
+      "resilience/circuit_breaker.py::retry_with_exponential_backoff": 2
+    }
+  },
+  {
+    "query_id": "sem_05",
+    "query": "prevent timing attacks when checking cryptographic signature equality",
+    "category": "semantic",
+    "relevances": {
+      "docs/api_security.md::Preventing Timing Side Channels": 2,
+      "auth/webhooks.py::verify_webhook_signature": 2,
+      "auth/jwt_tokens.py::verify_jwt_hs256": 1
+    }
+  },
+  {
+    "query_id": "sem_06",
+    "query": "paginate large SQL tables without slow OFFSET queries",
+    "category": "semantic",
+    "relevances": {
+      "storage/connection_pool.py::encode_keyset_cursor": 2,
+      "storage/connection_pool.py::decode_keyset_cursor": 2
+    }
+  },
+  {
+    "query_id": "sem_07",
+    "query": "revert UI state automatically if the server mutation request fails",
+    "category": "semantic",
+    "relevances": {
+      "frontend/optimisticUpdate.ts::applyOptimisticMutation": 2
+    }
+  },
+  {
+    "query_id": "sem_08",
+    "query": "cancel outdated network requests while user is typing in search bar",
+    "category": "semantic",
+    "relevances": {
+      "frontend/useDebouncedSearch.ts::useDebouncedSearch": 2
+    }
+  },
+  {
+    "query_id": "sem_09",
+    "query": "combine sparse keyword rankings with vector search without score calibration",
+    "category": "semantic",
+    "relevances": {
+      "ml/evaluation_metrics.py::compute_reciprocal_rank_fusion": 2,
+      "docs/retrieval_architecture.md::Reciprocal Rank Fusion": 2
+    }
+  },
+  {
+    "query_id": "sem_10",
+    "query": "break camelCase and snake_case variable names into searchable words",
+    "category": "semantic",
+    "relevances": {
+      "algorithms/text_indexing.py::split_identifier_subtokens": 2
+    }
+  },
+  {
+    "query_id": "sem_11",
+    "query": "measure classifier quality on heavily imbalanced fraud labels",
+    "category": "semantic",
+    "relevances": {
+      "ml/evaluation_metrics.py::compute_pr_auc": 2
+    }
+  },
+  {
+    "query_id": "sem_12",
+    "query": "route failed background tasks after max retries into storage for inspection",
+    "category": "semantic",
+    "relevances": {
+      "queue/worker_pool.py::InMemoryDeadLetterQueue": 2
+    }
+  },
+  {
+    "query_id": "dis_01",
+    "query": "smooth bursty traffic using continuous token replenishment rather than fixed request window",
+    "category": "disambiguation",
+    "relevances": {
+      "resilience/rate_limiter.py::TokenBucketLimiter": 2
+    }
+  },
+  {
+    "query_id": "dis_02",
+    "query": "reject old webhook payloads beyond 5 minutes replay window",
+    "category": "disambiguation",
+    "relevances": {
+      "auth/webhooks.py::verify_webhook_signature": 2
+    }
+  },
+  {
+    "query_id": "dis_03",
+    "query": "hash long-lived API secret before saving it to database",
+    "category": "disambiguation",
+    "relevances": {
+      "auth/webhooks.py::hash_api_key": 2
+    }
+  },
+  {
+    "query_id": "dis_04",
+    "query": "validate JWT expiration timestamp with clock skew leeway",
+    "category": "disambiguation",
+    "relevances": {
+      "auth/jwt_tokens.py::verify_jwt_hs256": 2
+    }
+  },
+  {
+    "query_id": "dis_05",
+    "query": "suggest top ranked autocomplete terms matching prefix",
+    "category": "disambiguation",
+    "relevances": {
+      "algorithms/text_indexing.py::AutocompleteTrie": 2
+    }
+  },
+  {
+    "query_id": "dis_06",
+    "query": "schedule tasks in build order and detect circular dependencies",
+    "category": "disambiguation",
+    "relevances": {
+      "algorithms/graph_search.py::kahn_topological_sort": 2
+    }
+  },
+  {
+    "query_id": "dis_07",
+    "query": "why use cross encoder after bi encoder retrieval",
+    "category": "disambiguation",
+    "relevances": {
+      "docs/retrieval_architecture.md::Cross-Encoder Reranking": 2
+    }
+  },
+  {
+    "query_id": "dis_08",
+    "query": "train linear classifier using mini batch gradient updates and L2 regularization",
+    "category": "disambiguation",
+    "relevances": {
+      "ml/training_loop.py::train_logistic_regression_sgd": 2
+    }
+  },
+  {
+    "query_id": "lex_11",
+    "query": "generate_pkce_pair code_verifier S256 code_challenge",
+    "category": "lexical",
+    "relevances": {
+      "auth/oauth_pkce.py::generate_pkce_pair": 2
+    }
+  },
+  {
+    "query_id": "lex_12",
+    "query": "Int8ScalarQuantizer dequantize signed int8",
+    "category": "lexical",
+    "relevances": {
+      "ml/vector_quantization.py::Int8ScalarQuantizer": 2
+    }
+  },
+  {
+    "query_id": "sem_13",
+    "query": "shrink embedding RAM footprint by compressing float32 vectors four times smaller",
+    "category": "semantic",
+    "relevances": {
+      "ml/vector_quantization.py::Int8ScalarQuantizer": 2
+    }
+  },
+  {
+    "query_id": "sem_14",
+    "query": "check if an element was probably seen before using minimal bit memory",
+    "category": "semantic",
+    "relevances": {
+      "algorithms/bloom_filter.py::BloomFilter": 2
+    }
+  },
+  {
+    "query_id": "sem_15",
+    "query": "track dynamic connected components with path compression",
+    "category": "semantic",
+    "relevances": {
+      "algorithms/disjoint_set.py::DisjointSetUnion": 2
+    }
+  },
+  {
+    "query_id": "sem_16",
+    "query": "limit maximum concurrent requests per service pool without queuing",
+    "category": "semantic",
+    "relevances": {
+      "resilience/bulkhead.py::BulkheadSemaphore": 2
+    }
+  },
+  {
+    "query_id": "dis_09",
+    "query": "ensure SQL database schema scripts cannot be tampered with after execution",
+    "category": "disambiguation",
+    "relevances": {
+      "storage/migrations.py::apply_sql_migrations": 2
+    }
+  },
+  {
+    "query_id": "dis_10",
+    "query": "browser fetch wrapper that aborts slow HTTP requests and retries 5xx responses",
+    "category": "disambiguation",
+    "relevances": {
+      "frontend/retryFetch.ts::fetchWithTimeoutRetry": 2
+    }
+  }
+]

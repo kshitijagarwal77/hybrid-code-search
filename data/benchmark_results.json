@@ -1,0 +1,1583 @@
+{
+  "total_queries": 38,
+  "total_chunks": 46,
+  "modes": [
+    {
+      "mode": "bm25",
+      "num_queries": 38,
+      "mrr_at_10": 0.9057,
+      "recall_at_5": 0.9868,
+      "recall_at_10": 0.9868,
+      "ndcg_at_10": 0.9172,
+      "map_at_10": 0.8956,
+      "p50_latency_ms": 0.08,
+      "p95_latency_ms": 0.11,
+      "by_category": {
+        "lexical": {
+          "count": 12,
+          "mrr_at_10": 1.0,
+          "recall_at_10": 1.0,
+          "ndcg_at_10": 1.0
+        },
+        "semantic": {
+          "count": 16,
+          "mrr_at_10": 0.8177,
+          "recall_at_10": 0.9688,
+          "ndcg_at_10": 0.8347
+        },
+        "disambiguation": {
+          "count": 10,
+          "mrr_at_10": 0.9333,
+          "recall_at_10": 1.0,
+          "ndcg_at_10": 0.95
+        }
+      }
+    },
+    {
+      "mode": "dense",
+      "num_queries": 38,
+      "mrr_at_10": 0.9252,
+      "recall_at_5": 0.9254,
+      "recall_at_10": 1.0,
+      "ndcg_at_10": 0.9198,
+      "map_at_10": 0.8859,
+      "p50_latency_ms": 12.45,
+      "p95_latency_ms": 13.39,
+      "by_category": {
+        "lexical": {
+          "count": 12,
+          "mrr_at_10": 1.0,
+          "recall_at_10": 1.0,
+          "ndcg_at_10": 1.0
+        },
+        "semantic": {
+          "count": 16,
+          "mrr_at_10": 0.8224,
+          "recall_at_10": 1.0,
+          "ndcg_at_10": 0.8094
+        },
+        "disambiguation": {
+          "count": 10,
+          "mrr_at_10": 1.0,
+          "recall_at_10": 1.0,
+          "ndcg_at_10": 1.0
+        }
+      }
+    },
+    {
+      "mode": "hybrid_rrf",
+      "num_queries": 38,
+      "mrr_at_10": 0.9825,
+      "recall_at_5": 0.9868,
+      "recall_at_10": 0.9868,
+      "ndcg_at_10": 0.965,
+      "map_at_10": 0.9526,
+      "p50_latency_ms": 12.25,
+      "p95_latency_ms": 13.55,
+      "by_category": {
+        "lexical": {
+          "count": 12,
+          "mrr_at_10": 1.0,
+          "recall_at_10": 1.0,
+          "ndcg_at_10": 1.0
+        },
+        "semantic": {
+          "count": 16,
+          "mrr_at_10": 0.9583,
+          "recall_at_10": 0.9688,
+          "ndcg_at_10": 0.9168
+        },
+        "disambiguation": {
+          "count": 10,
+          "mrr_at_10": 1.0,
+          "recall_at_10": 1.0,
+          "ndcg_at_10": 1.0
+        }
+      }
+    },
+    {
+      "mode": "hybrid_rerank",
+      "num_queries": 38,
+      "mrr_at_10": 0.9825,
+      "recall_at_5": 0.9868,
+      "recall_at_10": 0.9868,
+      "ndcg_at_10": 0.965,
+      "map_at_10": 0.9526,
+      "p50_latency_ms": 417.71,
+      "p95_latency_ms": 465.32,
+      "by_category": {
+        "lexical": {
+          "count": 12,
+          "mrr_at_10": 1.0,
+          "recall_at_10": 1.0,
+          "ndcg_at_10": 1.0
+        },
+        "semantic": {
+          "count": 16,
+          "mrr_at_10": 0.9583,
+          "recall_at_10": 0.9688,
+          "ndcg_at_10": 0.9168
+        },
+        "disambiguation": {
+          "count": 10,
+          "mrr_at_10": 1.0,
+          "recall_at_10": 1.0,
+          "ndcg_at_10": 1.0
+        }
+      }
+    }
+  ],
+  "queries": [
+    {
+      "query_id": "lex_01",
+      "query": "verify_webhook_signature sha256 max_skew_seconds",
+      "category": "lexical",
+      "expected": [
+        "auth/webhooks.py::verify_webhook_signature"
+      ],
+      "modes": {
+        "bm25": {
+          "first_hit_rank": 1,
+          "rr": 1.0,
+          "ndcg10": 1.0,
+          "latency_ms": 0.8,
+          "top1_key": "auth/webhooks.py::verify_webhook_signature"
+        },
+        "dense": {
+          "first_hit_rank": 1,
+          "rr": 1.0,
+          "ndcg10": 1.0,
+          "latency_ms": 14.19,
+          "top1_key": "auth/webhooks.py::verify_webhook_signature"
+        },
+        "hybrid_rrf": {
+          "first_hit_rank": 1,
+          "rr": 1.0,
+          "ndcg10": 1.0,
+          "latency_ms": 12.29,
+          "top1_key": "auth/webhooks.py::verify_webhook_signature"
+        },
+        "hybrid_rerank": {
+          "first_hit_rank": 1,
+          "rr": 1.0,
+          "ndcg10": 1.0,
+          "latency_ms": 546.69,
+          "top1_key": "auth/webhooks.py::verify_webhook_signature"
+        }
+      }
+    },
+    {
+      "query_id": "lex_02",
+      "query": "X-RateLimit-Remaining Retry-After sliding window",
+      "category": "lexical",
+      "expected": [
+        "resilience/rate_limiter.py::SlidingWindowCounter"
+      ],
+      "modes": {
+        "bm25": {
+          "first_hit_rank": 1,
+          "rr": 1.0,
+          "ndcg10": 1.0,
+          "latency_ms": 0.11,
+          "top1_key": "resilience/rate_limiter.py::SlidingWindowCounter"
+        },
+        "dense": {
+          "first_hit_rank": 1,
+          "rr": 1.0,
+          "ndcg10": 1.0,
+          "latency_ms": 11.99,
+          "top1_key": "resilience/rate_limiter.py::SlidingWindowCounter"
+        },
+        "hybrid_rrf": {
+          "first_hit_rank": 1,
+          "rr": 1.0,
+          "ndcg10": 1.0,
+          "latency_ms": 11.66,
+          "top1_key": "resilience/rate_limiter.py::SlidingWindowCounter"
+        },
+        "hybrid_rerank": {
+          "first_hit_rank": 1,
+          "rr": 1.0,
+          "ndcg10": 1.0,
+          "latency_ms": 418.02,
+          "top1_key": "resilience/rate_limiter.py::SlidingWindowCounter"
+        }
+      }
+    },
+    {
+      "query_id": "lex_03",
+      "query": "sign_jwt_hs256 ttl_seconds iat exp",
+      "category": "lexical",
+      "expected": [
+        "auth/jwt_tokens.py::sign_jwt_hs256"
+      ],
+      "modes": {
+        "bm25": {
+          "first_hit_rank": 1,
+          "rr": 1.0,
+          "ndcg10": 1.0,
+          "latency_ms": 0.08,
+          "top1_key": "auth/jwt_tokens.py::sign_jwt_hs256"
+        },
+        "dense": {
+          "first_hit_rank": 1,
+          "rr": 1.0,
+          "ndcg10": 1.0,
+          "latency_ms": 12.58,
+          "top1_key": "auth/jwt_tokens.py::sign_jwt_hs256"
+        },
+        "hybrid_rrf": {
+          "first_hit_rank": 1,
+          "rr": 1.0,
+          "ndcg10": 1.0,
+          "latency_ms": 12.24,
+          "top1_key": "auth/jwt_tokens.py::sign_jwt_hs256"
+        },
+        "hybrid_rerank": {
+          "first_hit_rank": 1,
+          "rr": 1.0,
+          "ndcg10": 1.0,
+          "latency_ms": 418.73,
+          "top1_key": "auth/jwt_tokens.py::sign_jwt_hs256"
+        }
+      }
+    },
+    {
+      "query_id": "lex_04",
+      "query": "kahn_topological_sort indegree cycle detected",
+      "category": "lexical",
+      "expected": [
+        "algorithms/graph_search.py::kahn_topological_sort"
+      ],
+      "modes": {
+        "bm25": {
+          "first_hit_rank": 1,
+          "rr": 1.0,
+          "ndcg10": 1.0,
+          "latency_ms": 0.06,
+          "top1_key": "algorithms/graph_search.py::kahn_topological_sort"
+        },
+        "dense": {
+          "first_hit_rank": 1,
+          "rr": 1.0,
+          "ndcg10": 1.0,
+          "latency_ms": 12.38,
+          "top1_key": "algorithms/graph_search.py::kahn_topological_sort"
+        },
+        "hybrid_rrf": {
+          "first_hit_rank": 1,
+          "rr": 1.0,
+          "ndcg10": 1.0,
+          "latency_ms": 12.23,
+          "top1_key": "algorithms/graph_search.py::kahn_topological_sort"
+        },
+        "hybrid_rerank": {
+          "first_hit_rank": 1,
+          "rr": 1.0,
+          "ndcg10": 1.0,
+          "latency_ms": 412.23,
+          "top1_key": "algorithms/graph_search.py::kahn_topological_sort"
+        }
+      }
+    },
+    {
+      "query_id": "lex_05",
+      "query": "compute_ndcg_at_k idcg log2",
+      "category": "lexical",
+      "expected": [
+        "ml/evaluation_metrics.py::compute_ndcg_at_k"
+      ],
+      "modes": {
+        "bm25": {
+          "first_hit_rank": 1,
+          "rr": 1.0,
+          "ndcg10": 1.0,
+          "latency_ms": 0.05,
+          "top1_key": "ml/evaluation_metrics.py::compute_ndcg_at_k"
+        },
+        "dense": {
+          "first_hit_rank": 1,
+          "rr": 1.0,
+          "ndcg10": 1.0,
+          "latency_ms": 12.12,
+          "top1_key": "ml/evaluation_metrics.py::compute_ndcg_at_k"
+        },
+        "hybrid_rrf": {
+          "first_hit_rank": 1,
+          "rr": 1.0,
+          "ndcg10": 1.0,
+          "latency_ms": 12.27,
+          "top1_key": "ml/evaluation_metrics.py::compute_ndcg_at_k"
+        },
+        "hybrid_rerank": {
+          "first_hit_rank": 1,
+          "rr": 1.0,
+          "ndcg10": 1.0,
+          "latency_ms": 315.47,
+          "top1_key": "ml/evaluation_metrics.py::compute_ndcg_at_k"
+        }
+      }
+    },
+    {
+      "query_id": "lex_06",
+      "query": "useDebouncedSearch AbortController delayMs",
+      "category": "lexical",
+      "expected": [
+        "frontend/useDebouncedSearch.ts::useDebouncedSearch"
+      ],
+      "modes": {
+        "bm25": {
+          "first_hit_rank": 1,
+          "rr": 1.0,
+          "ndcg10": 1.0,
+          "latency_ms": 0.09,
+          "top1_key": "frontend/useDebouncedSearch.ts::useDebouncedSearch"
+        },
+        "dense": {
+          "first_hit_rank": 1,
+          "rr": 1.0,
+          "ndcg10": 1.0,
+          "latency_ms": 11.81,
+          "top1_key": "frontend/useDebouncedSearch.ts::useDebouncedSearch"
+        },
+        "hybrid_rrf": {
+          "first_hit_rank": 1,
+          "rr": 1.0,
+          "ndcg10": 1.0,
+          "latency_ms": 11.88,
+          "top1_key": "frontend/useDebouncedSearch.ts::useDebouncedSearch"
+        },
+        "hybrid_rerank": {
+          "first_hit_rank": 1,
+          "rr": 1.0,
+          "ndcg10": 1.0,
+          "latency_ms": 312.41,
+          "top1_key": "frontend/useDebouncedSearch.ts::useDebouncedSearch"
+        }
+      }
+    },
+    {
+      "query_id": "lex_07",
+      "query": "BoundedConnectionPool LifoQueue acquire",
+      "category": "lexical",
+      "expected": [
+        "storage/connection_pool.py::BoundedConnectionPool"
+      ],
+      "modes": {
+        "bm25": {
+          "first_hit_rank": 1,
+          "rr": 1.0,
+          "ndcg10": 1.0,
+          "latency_ms": 0.07,
+          "top1_key": "storage/connection_pool.py::BoundedConnectionPool"
+        },
+        "dense": {
+          "first_hit_rank": 1,
+          "rr": 1.0,
+          "ndcg10": 1.0,
+          "latency_ms": 12.56,
+          "top1_key": "storage/connection_pool.py::BoundedConnectionPool"
+        },
+        "hybrid_rrf": {
+          "first_hit_rank": 1,
+          "rr": 1.0,
+          "ndcg10": 1.0,
+          "latency_ms": 13.77,
+          "top1_key": "storage/connection_pool.py::BoundedConnectionPool"
+        },
+        "hybrid_rerank": {
+          "first_hit_rank": 1,
+          "rr": 1.0,
+          "ndcg10": 1.0,
+          "latency_ms": 306.63,
+          "top1_key": "storage/connection_pool.py::BoundedConnectionPool"
+        }
+      }
+    },
+    {
+      "query_id": "lex_08",
+      "query": "InMemoryDeadLetterQueue idempotency_key requeued",
+      "category": "lexical",
+      "expected": [
+        "queue/worker_pool.py::InMemoryDeadLetterQueue",
+        "queue/worker_pool.py::JobEnvelope"
+      ],
+      "modes": {
+        "bm25": {
+          "first_hit_rank": 1,
+          "rr": 1.0,
+          "ndcg10": 1.0,
+          "latency_ms": 0.08,
+          "top1_key": "queue/worker_pool.py::InMemoryDeadLetterQueue"
+        },
+        "dense": {
+          "first_hit_rank": 1,
+          "rr": 1.0,
+          "ndcg10": 1.0,
+          "latency_ms": 12.59,
+          "top1_key": "queue/worker_pool.py::InMemoryDeadLetterQueue"
+        },
+        "hybrid_rrf": {
+          "first_hit_rank": 1,
+          "rr": 1.0,
+          "ndcg10": 1.0,
+          "latency_ms": 13.1,
+          "top1_key": "queue/worker_pool.py::InMemoryDeadLetterQueue"
+        },
+        "hybrid_rerank": {
+          "first_hit_rank": 1,
+          "rr": 1.0,
+          "ndcg10": 1.0,
+          "latency_ms": 330.36,
+          "top1_key": "queue/worker_pool.py::InMemoryDeadLetterQueue"
+        }
+      }
+    },
+    {
+      "query_id": "lex_09",
+      "query": "dijkstra_shortest_paths heapq",
+      "category": "lexical",
+      "expected": [
+        "algorithms/graph_search.py::dijkstra_shortest_paths"
+      ],
+      "modes": {
+        "bm25": {
+          "first_hit_rank": 1,
+          "rr": 1.0,
+          "ndcg10": 1.0,
+          "latency_ms": 0.05,
+          "top1_key": "algorithms/graph_search.py::dijkstra_shortest_paths"
+        },
+        "dense": {
+          "first_hit_rank": 1,
+          "rr": 1.0,
+          "ndcg10": 1.0,
+          "latency_ms": 12.96,
+          "top1_key": "algorithms/graph_search.py::dijkstra_shortest_paths"
+        },
+        "hybrid_rrf": {
+          "first_hit_rank": 1,
+          "rr": 1.0,
+          "ndcg10": 1.0,
+          "latency_ms": 12.2,
+          "top1_key": "algorithms/graph_search.py::dijkstra_shortest_paths"
+        },
+        "hybrid_rerank": {
+          "first_hit_rank": 1,
+          "rr": 1.0,
+          "ndcg10": 1.0,
+          "latency_ms": 442.7,
+          "top1_key": "algorithms/graph_search.py::dijkstra_shortest_paths"
+        }
+      }
+    },
+    {
+      "query_id": "lex_10",
+      "query": "EarlyStoppingMonitor patience val_loss",
+      "category": "lexical",
+      "expected": [
+        "ml/training_loop.py::EarlyStoppingMonitor"
+      ],
+      "modes": {
+        "bm25": {
+          "first_hit_rank": 1,
+          "rr": 1.0,
+          "ndcg10": 1.0,
+          "latency_ms": 0.06,
+          "top1_key": "ml/training_loop.py::EarlyStoppingMonitor"
+        },
+        "dense": {
+          "first_hit_rank": 1,
+          "rr": 1.0,
+          "ndcg10": 1.0,
+          "latency_ms": 12.39,
+          "top1_key": "ml/training_loop.py::EarlyStoppingMonitor"
+        },
+        "hybrid_rrf": {
+          "first_hit_rank": 1,
+          "rr": 1.0,
+          "ndcg10": 1.0,
+          "latency_ms": 13.73,
+          "top1_key": "ml/training_loop.py::EarlyStoppingMonitor"
+        },
+        "hybrid_rerank": {
+          "first_hit_rank": 1,
+          "rr": 1.0,
+          "ndcg10": 1.0,
+          "latency_ms": 419.89,
+          "top1_key": "ml/training_loop.py::EarlyStoppingMonitor"
+        }
+      }
+    },
+    {
+      "query_id": "sem_01",
+      "query": "prevent thundering herd when multiple requests miss cache simultaneously",
+      "category": "semantic",
+      "expected": [
+        "cache/lru_ttl.py::SingleFlightCoalescer",
+        "docs/api_security.md::Protecting Downstream Services"
+      ],
+      "modes": {
+        "bm25": {
+          "first_hit_rank": 1,
+          "rr": 1.0,
+          "ndcg10": 1.0,
+          "latency_ms": 0.09,
+          "top1_key": "cache/lru_ttl.py::SingleFlightCoalescer"
+        },
+        "dense": {
+          "first_hit_rank": 1,
+          "rr": 1.0,
+          "ndcg10": 0.9091,
+          "latency_ms": 12.37,
+          "top1_key": "cache/lru_ttl.py::SingleFlightCoalescer"
+        },
+        "hybrid_rrf": {
+          "first_hit_rank": 1,
+          "rr": 1.0,
+          "ndcg10": 0.9448,
+          "latency_ms": 13.52,
+          "top1_key": "cache/lru_ttl.py::SingleFlightCoalescer"
+        },
+        "hybrid_rerank": {
+          "first_hit_rank": 1,
+          "rr": 1.0,
+          "ndcg10": 0.9448,
+          "latency_ms": 428.35,
+          "top1_key": "cache/lru_ttl.py::SingleFlightCoalescer"
+        }
+      }
+    },
+    {
+      "query_id": "sem_02",
+      "query": "evict least recently used item in constant O(1) time with expiration",
+      "category": "semantic",
+      "expected": [
+        "cache/lru_ttl.py::LRUCacheO1"
+      ],
+      "modes": {
+        "bm25": {
+          "first_hit_rank": 2,
+          "rr": 0.5,
+          "ndcg10": 0.6309,
+          "latency_ms": 0.1,
+          "top1_key": "auth/oauth_pkce.py::verify_oauth_state"
+        },
+        "dense": {
+          "first_hit_rank": 8,
+          "rr": 0.125,
+          "ndcg10": 0.3155,
+          "latency_ms": 12.24,
+          "top1_key": "frontend/useDebouncedSearch.ts::useDebouncedSearch"
+        },
+        "hybrid_rrf": {
+          "first_hit_rank": 1,
+          "rr": 1.0,
+          "ndcg10": 1.0,
+          "latency_ms": 12.87,
+          "top1_key": "cache/lru_ttl.py::LRUCacheO1"
+        },
+        "hybrid_rerank": {
+          "first_hit_rank": 1,
+          "rr": 1.0,
+          "ndcg10": 1.0,
+          "latency_ms": 418.58,
+          "top1_key": "cache/lru_ttl.py::LRUCacheO1"
+        }
+      }
+    },
+    {
+      "query_id": "sem_03",
+      "query": "stop sending traffic and fail fast when an external service keeps failing",
+      "category": "semantic",
+      "expected": [
+        "resilience/circuit_breaker.py::CircuitBreaker",
+        "docs/api_security.md::Protecting Downstream Services"
+      ],
+      "modes": {
+        "bm25": {
+          "first_hit_rank": 1,
+          "rr": 1.0,
+          "ndcg10": 0.7967,
+          "latency_ms": 0.09,
+          "top1_key": "docs/api_security.md::Protecting Downstream Services"
+        },
+        "dense": {
+          "first_hit_rank": 1,
+          "rr": 1.0,
+          "ndcg10": 0.5142,
+          "latency_ms": 12.58,
+          "top1_key": "docs/api_security.md::Protecting Downstream Services"
+        },
+        "hybrid_rrf": {
+          "first_hit_rank": 1,
+          "rr": 1.0,
+          "ndcg10": 0.6313,
+          "latency_ms": 11.98,
+          "top1_key": "docs/api_security.md::Protecting Downstream Services"
+        },
+        "hybrid_rerank": {
+          "first_hit_rank": 1,
+          "rr": 1.0,
+          "ndcg10": 0.6313,
+          "latency_ms": 419.72,
+          "top1_key": "docs/api_security.md::Protecting Downstream Services"
+        }
+      }
+    },
+    {
+      "query_id": "sem_04",
+      "query": "avoid synchronized retry storms using randomized wait intervals",
+      "category": "semantic",
+      "expected": [
+        "resilience/circuit_breaker.py::retry_with_exponential_backoff"
+      ],
+      "modes": {
+        "bm25": {
+          "first_hit_rank": 1,
+          "rr": 1.0,
+          "ndcg10": 1.0,
+          "latency_ms": 0.08,
+          "top1_key": "resilience/circuit_breaker.py::retry_with_exponential_backoff"
+        },
+        "dense": {
+          "first_hit_rank": 1,
+          "rr": 1.0,
+          "ndcg10": 1.0,
+          "latency_ms": 12.53,
+          "top1_key": "resilience/circuit_breaker.py::retry_with_exponential_backoff"
+        },
+        "hybrid_rrf": {
+          "first_hit_rank": 1,
+          "rr": 1.0,
+          "ndcg10": 1.0,
+          "latency_ms": 11.73,
+          "top1_key": "resilience/circuit_breaker.py::retry_with_exponential_backoff"
+        },
+        "hybrid_rerank": {
+          "first_hit_rank": 1,
+          "rr": 1.0,
+          "ndcg10": 1.0,
+          "latency_ms": 424.96,
+          "top1_key": "resilience/circuit_breaker.py::retry_with_exponential_backoff"
+        }
+      }
+    },
+    {
+      "query_id": "sem_05",
+      "query": "prevent timing attacks when checking cryptographic signature equality",
+      "category": "semantic",
+      "expected": [
+        "docs/api_security.md::Preventing Timing Side Channels",
+        "auth/webhooks.py::verify_webhook_signature",
+        "auth/jwt_tokens.py::verify_jwt_hs256"
+      ],
+      "modes": {
+        "bm25": {
+          "first_hit_rank": 1,
+          "rr": 1.0,
+          "ndcg10": 0.979,
+          "latency_ms": 0.08,
+          "top1_key": "docs/api_security.md::Preventing Timing Side Channels"
+        },
+        "dense": {
+          "first_hit_rank": 1,
+          "rr": 1.0,
+          "ndcg10": 0.8333,
+          "latency_ms": 13.31,
+          "top1_key": "docs/api_security.md::Preventing Timing Side Channels"
+        },
+        "hybrid_rrf": {
+          "first_hit_rank": 1,
+          "rr": 1.0,
+          "ndcg10": 0.979,
+          "latency_ms": 12.6,
+          "top1_key": "docs/api_security.md::Preventing Timing Side Channels"
+        },
+        "hybrid_rerank": {
+          "first_hit_rank": 1,
+          "rr": 1.0,
+          "ndcg10": 0.979,
+          "latency_ms": 424.77,
+          "top1_key": "docs/api_security.md::Preventing Timing Side Channels"
+        }
+      }
+    },
+    {
+      "query_id": "sem_06",
+      "query": "paginate large SQL tables without slow OFFSET queries",
+      "category": "semantic",
+      "expected": [
+        "storage/connection_pool.py::encode_keyset_cursor",
+        "storage/connection_pool.py::decode_keyset_cursor"
+      ],
+      "modes": {
+        "bm25": {
+          "first_hit_rank": 2,
+          "rr": 0.5,
+          "ndcg10": 0.3869,
+          "latency_ms": 0.08,
+          "top1_key": "storage/migrations.py::apply_sql_migrations"
+        },
+        "dense": {
+          "first_hit_rank": 1,
+          "rr": 1.0,
+          "ndcg10": 0.7904,
+          "latency_ms": 12.04,
+          "top1_key": "storage/connection_pool.py::encode_keyset_cursor"
+        },
+        "hybrid_rrf": {
+          "first_hit_rank": 1,
+          "rr": 1.0,
+          "ndcg10": 0.6131,
+          "latency_ms": 12.38,
+          "top1_key": "storage/connection_pool.py::encode_keyset_cursor"
+        },
+        "hybrid_rerank": {
+          "first_hit_rank": 1,
+          "rr": 1.0,
+          "ndcg10": 0.6131,
+          "latency_ms": 417.89,
+          "top1_key": "storage/connection_pool.py::encode_keyset_cursor"
+        }
+      }
+    },
+    {
+      "query_id": "sem_07",
+      "query": "revert UI state automatically if the server mutation request fails",
+      "category": "semantic",
+      "expected": [
+        "frontend/optimisticUpdate.ts::applyOptimisticMutation"
+      ],
+      "modes": {
+        "bm25": {
+          "first_hit_rank": 1,
+          "rr": 1.0,
+          "ndcg10": 1.0,
+          "latency_ms": 0.09,
+          "top1_key": "frontend/optimisticUpdate.ts::applyOptimisticMutation"
+        },
+        "dense": {
+          "first_hit_rank": 2,
+          "rr": 0.5,
+          "ndcg10": 0.6309,
+          "latency_ms": 12.35,
+          "top1_key": "frontend/useDebouncedSearch.ts::useDebouncedSearch"
+        },
+        "hybrid_rrf": {
+          "first_hit_rank": 1,
+          "rr": 1.0,
+          "ndcg10": 1.0,
+          "latency_ms": 12.71,
+          "top1_key": "frontend/optimisticUpdate.ts::applyOptimisticMutation"
+        },
+        "hybrid_rerank": {
+          "first_hit_rank": 1,
+          "rr": 1.0,
+          "ndcg10": 1.0,
+          "latency_ms": 462.28,
+          "top1_key": "frontend/optimisticUpdate.ts::applyOptimisticMutation"
+        }
+      }
+    },
+    {
+      "query_id": "sem_08",
+      "query": "cancel outdated network requests while user is typing in search bar",
+      "category": "semantic",
+      "expected": [
+        "frontend/useDebouncedSearch.ts::useDebouncedSearch"
+      ],
+      "modes": {
+        "bm25": {
+          "first_hit_rank": 3,
+          "rr": 0.3333,
+          "ndcg10": 0.5,
+          "latency_ms": 0.08,
+          "top1_key": "resilience/rate_limiter.py::SlidingWindowCounter"
+        },
+        "dense": {
+          "first_hit_rank": 1,
+          "rr": 1.0,
+          "ndcg10": 1.0,
+          "latency_ms": 13.41,
+          "top1_key": "frontend/useDebouncedSearch.ts::useDebouncedSearch"
+        },
+        "hybrid_rrf": {
+          "first_hit_rank": 1,
+          "rr": 1.0,
+          "ndcg10": 1.0,
+          "latency_ms": 12.01,
+          "top1_key": "frontend/useDebouncedSearch.ts::useDebouncedSearch"
+        },
+        "hybrid_rerank": {
+          "first_hit_rank": 1,
+          "rr": 1.0,
+          "ndcg10": 1.0,
+          "latency_ms": 324.47,
+          "top1_key": "frontend/useDebouncedSearch.ts::useDebouncedSearch"
+        }
+      }
+    },
+    {
+      "query_id": "sem_09",
+      "query": "combine sparse keyword rankings with vector search without score calibration",
+      "category": "semantic",
+      "expected": [
+        "ml/evaluation_metrics.py::compute_reciprocal_rank_fusion",
+        "docs/retrieval_architecture.md::Reciprocal Rank Fusion"
+      ],
+      "modes": {
+        "bm25": {
+          "first_hit_rank": 1,
+          "rr": 1.0,
+          "ndcg10": 1.0,
+          "latency_ms": 0.08,
+          "top1_key": "ml/evaluation_metrics.py::compute_reciprocal_rank_fusion"
+        },
+        "dense": {
+          "first_hit_rank": 3,
+          "rr": 0.3333,
+          "ndcg10": 0.5706,
+          "latency_ms": 13.17,
+          "top1_key": "docs/retrieval_architecture.md::Cross-Encoder Reranking"
+        },
+        "hybrid_rrf": {
+          "first_hit_rank": 1,
+          "rr": 1.0,
+          "ndcg10": 1.0,
+          "latency_ms": 12.37,
+          "top1_key": "ml/evaluation_metrics.py::compute_reciprocal_rank_fusion"
+        },
+        "hybrid_rerank": {
+          "first_hit_rank": 1,
+          "rr": 1.0,
+          "ndcg10": 1.0,
+          "latency_ms": 312.3,
+          "top1_key": "ml/evaluation_metrics.py::compute_reciprocal_rank_fusion"
+        }
+      }
+    },
+    {
+      "query_id": "sem_10",
+      "query": "break camelCase and snake_case variable names into searchable words",
+      "category": "semantic",
+      "expected": [
+        "algorithms/text_indexing.py::split_identifier_subtokens"
+      ],
+      "modes": {
+        "bm25": {
+          "first_hit_rank": 1,
+          "rr": 1.0,
+          "ndcg10": 1.0,
+          "latency_ms": 0.1,
+          "top1_key": "algorithms/text_indexing.py::split_identifier_subtokens"
+        },
+        "dense": {
+          "first_hit_rank": 1,
+          "rr": 1.0,
+          "ndcg10": 1.0,
+          "latency_ms": 11.89,
+          "top1_key": "algorithms/text_indexing.py::split_identifier_subtokens"
+        },
+        "hybrid_rrf": {
+          "first_hit_rank": 1,
+          "rr": 1.0,
+          "ndcg10": 1.0,
+          "latency_ms": 12.03,
+          "top1_key": "algorithms/text_indexing.py::split_identifier_subtokens"
+        },
+        "hybrid_rerank": {
+          "first_hit_rank": 1,
+          "rr": 1.0,
+          "ndcg10": 1.0,
+          "latency_ms": 426.11,
+          "top1_key": "algorithms/text_indexing.py::split_identifier_subtokens"
+        }
+      }
+    },
+    {
+      "query_id": "sem_11",
+      "query": "measure classifier quality on heavily imbalanced fraud labels",
+      "category": "semantic",
+      "expected": [
+        "ml/evaluation_metrics.py::compute_pr_auc"
+      ],
+      "modes": {
+        "bm25": {
+          "first_hit_rank": 1,
+          "rr": 1.0,
+          "ndcg10": 1.0,
+          "latency_ms": 0.06,
+          "top1_key": "ml/evaluation_metrics.py::compute_pr_auc"
+        },
+        "dense": {
+          "first_hit_rank": 1,
+          "rr": 1.0,
+          "ndcg10": 1.0,
+          "latency_ms": 13.39,
+          "top1_key": "ml/evaluation_metrics.py::compute_pr_auc"
+        },
+        "hybrid_rrf": {
+          "first_hit_rank": 1,
+          "rr": 1.0,
+          "ndcg10": 1.0,
+          "latency_ms": 12.61,
+          "top1_key": "ml/evaluation_metrics.py::compute_pr_auc"
+        },
+        "hybrid_rerank": {
+          "first_hit_rank": 1,
+          "rr": 1.0,
+          "ndcg10": 1.0,
+          "latency_ms": 442.13,
+          "top1_key": "ml/evaluation_metrics.py::compute_pr_auc"
+        }
+      }
+    },
+    {
+      "query_id": "sem_12",
+      "query": "route failed background tasks after max retries into storage for inspection",
+      "category": "semantic",
+      "expected": [
+        "queue/worker_pool.py::InMemoryDeadLetterQueue"
+      ],
+      "modes": {
+        "bm25": {
+          "first_hit_rank": 4,
+          "rr": 0.25,
+          "ndcg10": 0.4307,
+          "latency_ms": 0.1,
+          "top1_key": "resilience/rate_limiter.py::SlidingWindowCounter"
+        },
+        "dense": {
+          "first_hit_rank": 5,
+          "rr": 0.2,
+          "ndcg10": 0.3869,
+          "latency_ms": 13.05,
+          "top1_key": "frontend/retryFetch.ts::fetchWithTimeoutRetry"
+        },
+        "hybrid_rrf": {
+          "first_hit_rank": 3,
+          "rr": 0.3333,
+          "ndcg10": 0.5,
+          "latency_ms": 11.61,
+          "top1_key": "queue/worker_pool.py::JobEnvelope"
+        },
+        "hybrid_rerank": {
+          "first_hit_rank": 3,
+          "rr": 0.3333,
+          "ndcg10": 0.5,
+          "latency_ms": 482.58,
+          "top1_key": "queue/worker_pool.py::JobEnvelope"
+        }
+      }
+    },
+    {
+      "query_id": "dis_01",
+      "query": "smooth bursty traffic using continuous token replenishment rather than fixed request window",
+      "category": "disambiguation",
+      "expected": [
+        "resilience/rate_limiter.py::TokenBucketLimiter"
+      ],
+      "modes": {
+        "bm25": {
+          "first_hit_rank": 3,
+          "rr": 0.3333,
+          "ndcg10": 0.5,
+          "latency_ms": 0.11,
+          "top1_key": "docs/retrieval_architecture.md::Reciprocal Rank Fusion"
+        },
+        "dense": {
+          "first_hit_rank": 1,
+          "rr": 1.0,
+          "ndcg10": 1.0,
+          "latency_ms": 12.94,
+          "top1_key": "resilience/rate_limiter.py::TokenBucketLimiter"
+        },
+        "hybrid_rrf": {
+          "first_hit_rank": 1,
+          "rr": 1.0,
+          "ndcg10": 1.0,
+          "latency_ms": 12.54,
+          "top1_key": "resilience/rate_limiter.py::TokenBucketLimiter"
+        },
+        "hybrid_rerank": {
+          "first_hit_rank": 1,
+          "rr": 1.0,
+          "ndcg10": 1.0,
+          "latency_ms": 431.05,
+          "top1_key": "resilience/rate_limiter.py::TokenBucketLimiter"
+        }
+      }
+    },
+    {
+      "query_id": "dis_02",
+      "query": "reject old webhook payloads beyond 5 minutes replay window",
+      "category": "disambiguation",
+      "expected": [
+        "auth/webhooks.py::verify_webhook_signature"
+      ],
+      "modes": {
+        "bm25": {
+          "first_hit_rank": 1,
+          "rr": 1.0,
+          "ndcg10": 1.0,
+          "latency_ms": 0.08,
+          "top1_key": "auth/webhooks.py::verify_webhook_signature"
+        },
+        "dense": {
+          "first_hit_rank": 1,
+          "rr": 1.0,
+          "ndcg10": 1.0,
+          "latency_ms": 11.82,
+          "top1_key": "auth/webhooks.py::verify_webhook_signature"
+        },
+        "hybrid_rrf": {
+          "first_hit_rank": 1,
+          "rr": 1.0,
+          "ndcg10": 1.0,
+          "latency_ms": 12.16,
+          "top1_key": "auth/webhooks.py::verify_webhook_signature"
+        },
+        "hybrid_rerank": {
+          "first_hit_rank": 1,
+          "rr": 1.0,
+          "ndcg10": 1.0,
+          "latency_ms": 355.32,
+          "top1_key": "auth/webhooks.py::verify_webhook_signature"
+        }
+      }
+    },
+    {
+      "query_id": "dis_03",
+      "query": "hash long-lived API secret before saving it to database",
+      "category": "disambiguation",
+      "expected": [
+        "auth/webhooks.py::hash_api_key"
+      ],
+      "modes": {
+        "bm25": {
+          "first_hit_rank": 1,
+          "rr": 1.0,
+          "ndcg10": 1.0,
+          "latency_ms": 0.08,
+          "top1_key": "auth/webhooks.py::hash_api_key"
+        },
+        "dense": {
+          "first_hit_rank": 1,
+          "rr": 1.0,
+          "ndcg10": 1.0,
+          "latency_ms": 12.34,
+          "top1_key": "auth/webhooks.py::hash_api_key"
+        },
+        "hybrid_rrf": {
+          "first_hit_rank": 1,
+          "rr": 1.0,
+          "ndcg10": 1.0,
+          "latency_ms": 12.39,
+          "top1_key": "auth/webhooks.py::hash_api_key"
+        },
+        "hybrid_rerank": {
+          "first_hit_rank": 1,
+          "rr": 1.0,
+          "ndcg10": 1.0,
+          "latency_ms": 429.72,
+          "top1_key": "auth/webhooks.py::hash_api_key"
+        }
+      }
+    },
+    {
+      "query_id": "dis_04",
+      "query": "validate JWT expiration timestamp with clock skew leeway",
+      "category": "disambiguation",
+      "expected": [
+        "auth/jwt_tokens.py::verify_jwt_hs256"
+      ],
+      "modes": {
+        "bm25": {
+          "first_hit_rank": 1,
+          "rr": 1.0,
+          "ndcg10": 1.0,
+          "latency_ms": 0.07,
+          "top1_key": "auth/jwt_tokens.py::verify_jwt_hs256"
+        },
+        "dense": {
+          "first_hit_rank": 1,
+          "rr": 1.0,
+          "ndcg10": 1.0,
+          "latency_ms": 12.17,
+          "top1_key": "auth/jwt_tokens.py::verify_jwt_hs256"
+        },
+        "hybrid_rrf": {
+          "first_hit_rank": 1,
+          "rr": 1.0,
+          "ndcg10": 1.0,
+          "latency_ms": 12.11,
+          "top1_key": "auth/jwt_tokens.py::verify_jwt_hs256"
+        },
+        "hybrid_rerank": {
+          "first_hit_rank": 1,
+          "rr": 1.0,
+          "ndcg10": 1.0,
+          "latency_ms": 334.08,
+          "top1_key": "auth/jwt_tokens.py::verify_jwt_hs256"
+        }
+      }
+    },
+    {
+      "query_id": "dis_05",
+      "query": "suggest top ranked autocomplete terms matching prefix",
+      "category": "disambiguation",
+      "expected": [
+        "algorithms/text_indexing.py::AutocompleteTrie"
+      ],
+      "modes": {
+        "bm25": {
+          "first_hit_rank": 1,
+          "rr": 1.0,
+          "ndcg10": 1.0,
+          "latency_ms": 0.07,
+          "top1_key": "algorithms/text_indexing.py::AutocompleteTrie"
+        },
+        "dense": {
+          "first_hit_rank": 1,
+          "rr": 1.0,
+          "ndcg10": 1.0,
+          "latency_ms": 12.14,
+          "top1_key": "algorithms/text_indexing.py::AutocompleteTrie"
+        },
+        "hybrid_rrf": {
+          "first_hit_rank": 1,
+          "rr": 1.0,
+          "ndcg10": 1.0,
+          "latency_ms": 12.3,
+          "top1_key": "algorithms/text_indexing.py::AutocompleteTrie"
+        },
+        "hybrid_rerank": {
+          "first_hit_rank": 1,
+          "rr": 1.0,
+          "ndcg10": 1.0,
+          "latency_ms": 306.33,
+          "top1_key": "algorithms/text_indexing.py::AutocompleteTrie"
+        }
+      }
+    },
+    {
+      "query_id": "dis_06",
+      "query": "schedule tasks in build order and detect circular dependencies",
+      "category": "disambiguation",
+      "expected": [
+        "algorithms/graph_search.py::kahn_topological_sort"
+      ],
+      "modes": {
+        "bm25": {
+          "first_hit_rank": 1,
+          "rr": 1.0,
+          "ndcg10": 1.0,
+          "latency_ms": 0.06,
+          "top1_key": "algorithms/graph_search.py::kahn_topological_sort"
+        },
+        "dense": {
+          "first_hit_rank": 1,
+          "rr": 1.0,
+          "ndcg10": 1.0,
+          "latency_ms": 12.51,
+          "top1_key": "algorithms/graph_search.py::kahn_topological_sort"
+        },
+        "hybrid_rrf": {
+          "first_hit_rank": 1,
+          "rr": 1.0,
+          "ndcg10": 1.0,
+          "latency_ms": 12.6,
+          "top1_key": "algorithms/graph_search.py::kahn_topological_sort"
+        },
+        "hybrid_rerank": {
+          "first_hit_rank": 1,
+          "rr": 1.0,
+          "ndcg10": 1.0,
+          "latency_ms": 318.88,
+          "top1_key": "algorithms/graph_search.py::kahn_topological_sort"
+        }
+      }
+    },
+    {
+      "query_id": "dis_07",
+      "query": "why use cross encoder after bi encoder retrieval",
+      "category": "disambiguation",
+      "expected": [
+        "docs/retrieval_architecture.md::Cross-Encoder Reranking"
+      ],
+      "modes": {
+        "bm25": {
+          "first_hit_rank": 1,
+          "rr": 1.0,
+          "ndcg10": 1.0,
+          "latency_ms": 0.07,
+          "top1_key": "docs/retrieval_architecture.md::Cross-Encoder Reranking"
+        },
+        "dense": {
+          "first_hit_rank": 1,
+          "rr": 1.0,
+          "ndcg10": 1.0,
+          "latency_ms": 11.7,
+          "top1_key": "docs/retrieval_architecture.md::Cross-Encoder Reranking"
+        },
+        "hybrid_rrf": {
+          "first_hit_rank": 1,
+          "rr": 1.0,
+          "ndcg10": 1.0,
+          "latency_ms": 11.84,
+          "top1_key": "docs/retrieval_architecture.md::Cross-Encoder Reranking"
+        },
+        "hybrid_rerank": {
+          "first_hit_rank": 1,
+          "rr": 1.0,
+          "ndcg10": 1.0,
+          "latency_ms": 390.72,
+          "top1_key": "docs/retrieval_architecture.md::Cross-Encoder Reranking"
+        }
+      }
+    },
+    {
+      "query_id": "dis_08",
+      "query": "train linear classifier using mini batch gradient updates and L2 regularization",
+      "category": "disambiguation",
+      "expected": [
+        "ml/training_loop.py::train_logistic_regression_sgd"
+      ],
+      "modes": {
+        "bm25": {
+          "first_hit_rank": 1,
+          "rr": 1.0,
+          "ndcg10": 1.0,
+          "latency_ms": 0.09,
+          "top1_key": "ml/training_loop.py::train_logistic_regression_sgd"
+        },
+        "dense": {
+          "first_hit_rank": 1,
+          "rr": 1.0,
+          "ndcg10": 1.0,
+          "latency_ms": 12.88,
+          "top1_key": "ml/training_loop.py::train_logistic_regression_sgd"
+        },
+        "hybrid_rrf": {
+          "first_hit_rank": 1,
+          "rr": 1.0,
+          "ndcg10": 1.0,
+          "latency_ms": 11.49,
+          "top1_key": "ml/training_loop.py::train_logistic_regression_sgd"
+        },
+        "hybrid_rerank": {
+          "first_hit_rank": 1,
+          "rr": 1.0,
+          "ndcg10": 1.0,
+          "latency_ms": 428.13,
+          "top1_key": "ml/training_loop.py::train_logistic_regression_sgd"
+        }
+      }
+    },
+    {
+      "query_id": "lex_11",
+      "query": "generate_pkce_pair code_verifier S256 code_challenge",
+      "category": "lexical",
+      "expected": [
+        "auth/oauth_pkce.py::generate_pkce_pair"
+      ],
+      "modes": {
+        "bm25": {
+          "first_hit_rank": 1,
+          "rr": 1.0,
+          "ndcg10": 1.0,
+          "latency_ms": 0.07,
+          "top1_key": "auth/oauth_pkce.py::generate_pkce_pair"
+        },
+        "dense": {
+          "first_hit_rank": 1,
+          "rr": 1.0,
+          "ndcg10": 1.0,
+          "latency_ms": 12.11,
+          "top1_key": "auth/oauth_pkce.py::generate_pkce_pair"
+        },
+        "hybrid_rrf": {
+          "first_hit_rank": 1,
+          "rr": 1.0,
+          "ndcg10": 1.0,
+          "latency_ms": 12.27,
+          "top1_key": "auth/oauth_pkce.py::generate_pkce_pair"
+        },
+        "hybrid_rerank": {
+          "first_hit_rank": 1,
+          "rr": 1.0,
+          "ndcg10": 1.0,
+          "latency_ms": 421.81,
+          "top1_key": "auth/oauth_pkce.py::generate_pkce_pair"
+        }
+      }
+    },
+    {
+      "query_id": "lex_12",
+      "query": "Int8ScalarQuantizer dequantize signed int8",
+      "category": "lexical",
+      "expected": [
+        "ml/vector_quantization.py::Int8ScalarQuantizer"
+      ],
+      "modes": {
+        "bm25": {
+          "first_hit_rank": 1,
+          "rr": 1.0,
+          "ndcg10": 1.0,
+          "latency_ms": 0.06,
+          "top1_key": "ml/vector_quantization.py::Int8ScalarQuantizer"
+        },
+        "dense": {
+          "first_hit_rank": 1,
+          "rr": 1.0,
+          "ndcg10": 1.0,
+          "latency_ms": 11.22,
+          "top1_key": "ml/vector_quantization.py::Int8ScalarQuantizer"
+        },
+        "hybrid_rrf": {
+          "first_hit_rank": 1,
+          "rr": 1.0,
+          "ndcg10": 1.0,
+          "latency_ms": 12.24,
+          "top1_key": "ml/vector_quantization.py::Int8ScalarQuantizer"
+        },
+        "hybrid_rerank": {
+          "first_hit_rank": 1,
+          "rr": 1.0,
+          "ndcg10": 1.0,
+          "latency_ms": 345.7,
+          "top1_key": "ml/vector_quantization.py::Int8ScalarQuantizer"
+        }
+      }
+    },
+    {
+      "query_id": "sem_13",
+      "query": "shrink embedding RAM footprint by compressing float32 vectors four times smaller",
+      "category": "semantic",
+      "expected": [
+        "ml/vector_quantization.py::Int8ScalarQuantizer"
+      ],
+      "modes": {
+        "bm25": {
+          "first_hit_rank": 1,
+          "rr": 1.0,
+          "ndcg10": 1.0,
+          "latency_ms": 0.08,
+          "top1_key": "ml/vector_quantization.py::Int8ScalarQuantizer"
+        },
+        "dense": {
+          "first_hit_rank": 1,
+          "rr": 1.0,
+          "ndcg10": 1.0,
+          "latency_ms": 12.99,
+          "top1_key": "ml/vector_quantization.py::Int8ScalarQuantizer"
+        },
+        "hybrid_rrf": {
+          "first_hit_rank": 1,
+          "rr": 1.0,
+          "ndcg10": 1.0,
+          "latency_ms": 11.57,
+          "top1_key": "ml/vector_quantization.py::Int8ScalarQuantizer"
+        },
+        "hybrid_rerank": {
+          "first_hit_rank": 1,
+          "rr": 1.0,
+          "ndcg10": 1.0,
+          "latency_ms": 306.03,
+          "top1_key": "ml/vector_quantization.py::Int8ScalarQuantizer"
+        }
+      }
+    },
+    {
+      "query_id": "sem_14",
+      "query": "check if an element was probably seen before using minimal bit memory",
+      "category": "semantic",
+      "expected": [
+        "algorithms/bloom_filter.py::BloomFilter"
+      ],
+      "modes": {
+        "bm25": {
+          "first_hit_rank": 2,
+          "rr": 0.5,
+          "ndcg10": 0.6309,
+          "latency_ms": 0.1,
+          "top1_key": "queue/worker_pool.py::InMemoryDeadLetterQueue"
+        },
+        "dense": {
+          "first_hit_rank": 1,
+          "rr": 1.0,
+          "ndcg10": 1.0,
+          "latency_ms": 11.66,
+          "top1_key": "algorithms/bloom_filter.py::BloomFilter"
+        },
+        "hybrid_rrf": {
+          "first_hit_rank": 1,
+          "rr": 1.0,
+          "ndcg10": 1.0,
+          "latency_ms": 12.05,
+          "top1_key": "algorithms/bloom_filter.py::BloomFilter"
+        },
+        "hybrid_rerank": {
+          "first_hit_rank": 1,
+          "rr": 1.0,
+          "ndcg10": 1.0,
+          "latency_ms": 409.73,
+          "top1_key": "algorithms/bloom_filter.py::BloomFilter"
+        }
+      }
+    },
+    {
+      "query_id": "sem_15",
+      "query": "track dynamic connected components with path compression",
+      "category": "semantic",
+      "expected": [
+        "algorithms/disjoint_set.py::DisjointSetUnion"
+      ],
+      "modes": {
+        "bm25": {
+          "first_hit_rank": 1,
+          "rr": 1.0,
+          "ndcg10": 1.0,
+          "latency_ms": 0.06,
+          "top1_key": "algorithms/disjoint_set.py::DisjointSetUnion"
+        },
+        "dense": {
+          "first_hit_rank": 1,
+          "rr": 1.0,
+          "ndcg10": 1.0,
+          "latency_ms": 12.85,
+          "top1_key": "algorithms/disjoint_set.py::DisjointSetUnion"
+        },
+        "hybrid_rrf": {
+          "first_hit_rank": 1,
+          "rr": 1.0,
+          "ndcg10": 1.0,
+          "latency_ms": 12.16,
+          "top1_key": "algorithms/disjoint_set.py::DisjointSetUnion"
+        },
+        "hybrid_rerank": {
+          "first_hit_rank": 1,
+          "rr": 1.0,
+          "ndcg10": 1.0,
+          "latency_ms": 312.85,
+          "top1_key": "algorithms/disjoint_set.py::DisjointSetUnion"
+        }
+      }
+    },
+    {
+      "query_id": "sem_16",
+      "query": "limit maximum concurrent requests per service pool without queuing",
+      "category": "semantic",
+      "expected": [
+        "resilience/bulkhead.py::BulkheadSemaphore"
+      ],
+      "modes": {
+        "bm25": {
+          "first_hit_rank": 1,
+          "rr": 1.0,
+          "ndcg10": 1.0,
+          "latency_ms": 0.09,
+          "top1_key": "resilience/bulkhead.py::BulkheadSemaphore"
+        },
+        "dense": {
+          "first_hit_rank": 1,
+          "rr": 1.0,
+          "ndcg10": 1.0,
+          "latency_ms": 11.91,
+          "top1_key": "resilience/bulkhead.py::BulkheadSemaphore"
+        },
+        "hybrid_rrf": {
+          "first_hit_rank": 1,
+          "rr": 1.0,
+          "ndcg10": 1.0,
+          "latency_ms": 12.03,
+          "top1_key": "resilience/bulkhead.py::BulkheadSemaphore"
+        },
+        "hybrid_rerank": {
+          "first_hit_rank": 1,
+          "rr": 1.0,
+          "ndcg10": 1.0,
+          "latency_ms": 313.75,
+          "top1_key": "resilience/bulkhead.py::BulkheadSemaphore"
+        }
+      }
+    },
+    {
+      "query_id": "dis_09",
+      "query": "ensure SQL database schema scripts cannot be tampered with after execution",
+      "category": "disambiguation",
+      "expected": [
+        "storage/migrations.py::apply_sql_migrations"
+      ],
+      "modes": {
+        "bm25": {
+          "first_hit_rank": 1,
+          "rr": 1.0,
+          "ndcg10": 1.0,
+          "latency_ms": 0.08,
+          "top1_key": "storage/migrations.py::apply_sql_migrations"
+        },
+        "dense": {
+          "first_hit_rank": 1,
+          "rr": 1.0,
+          "ndcg10": 1.0,
+          "latency_ms": 12.64,
+          "top1_key": "storage/migrations.py::apply_sql_migrations"
+        },
+        "hybrid_rrf": {
+          "first_hit_rank": 1,
+          "rr": 1.0,
+          "ndcg10": 1.0,
+          "latency_ms": 12.65,
+          "top1_key": "storage/migrations.py::apply_sql_migrations"
+        },
+        "hybrid_rerank": {
+          "first_hit_rank": 1,
+          "rr": 1.0,
+          "ndcg10": 1.0,
+          "latency_ms": 290.38,
+          "top1_key": "storage/migrations.py::apply_sql_migrations"
+        }
+      }
+    },
+    {
+      "query_id": "dis_10",
+      "query": "browser fetch wrapper that aborts slow HTTP requests and retries 5xx responses",
+      "category": "disambiguation",
+      "expected": [
+        "frontend/retryFetch.ts::fetchWithTimeoutRetry"
+      ],
+      "modes": {
+        "bm25": {
+          "first_hit_rank": 1,
+          "rr": 1.0,
+          "ndcg10": 1.0,
+          "latency_ms": 0.09,
+          "top1_key": "frontend/retryFetch.ts::fetchWithTimeoutRetry"
+        },
+        "dense": {
+          "first_hit_rank": 1,
+          "rr": 1.0,
+          "ndcg10": 1.0,
+          "latency_ms": 12.59,
+          "top1_key": "frontend/retryFetch.ts::fetchWithTimeoutRetry"
+        },
+        "hybrid_rrf": {
+          "first_hit_rank": 1,
+          "rr": 1.0,
+          "ndcg10": 1.0,
+          "latency_ms": 12.91,
+          "top1_key": "frontend/retryFetch.ts::fetchWithTimeoutRetry"
+        },
+        "hybrid_rerank": {
+          "first_hit_rank": 1,
+          "rr": 1.0,
+          "ndcg10": 1.0,
+          "latency_ms": 417.53,
+          "top1_key": "frontend/retryFetch.ts::fetchWithTimeoutRetry"
+        }
+      }
+    }
+  ]
+}
