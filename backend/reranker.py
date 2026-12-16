@@ -3,9 +3,15 @@
 from __future__ import annotations
 
 import math
-from sentence_transformers import CrossEncoder
+import os
+from typing import Any
 
 from .chunker import CodeChunk
+
+
+ONNX_RERANKER_MAP = {
+    "cross-encoder/ms-marco-MiniLM-L-6-v2": "Xenova/ms-marco-MiniLM-L-6-v2",
+}
 
 
 def _sigmoid(x: float) -> float:
@@ -21,11 +27,20 @@ class NeuralReranker:
 
     def __init__(self, model_name: str = "cross-encoder/ms-marco-MiniLM-L-6-v2") -> None:
         self.model_name = model_name
-        self._model: CrossEncoder | None = None
+        self._model: Any = None
 
-    def _get_model(self) -> CrossEncoder:
+    def _get_model(self) -> Any:
         if self._model is None:
-            self._model = CrossEncoder(self.model_name)
+            runtime = os.getenv("CODEATLAS_RUNTIME", "onnx").lower()
+            if runtime == "torch":
+                from sentence_transformers import CrossEncoder
+
+                self._model = CrossEncoder(self.model_name)
+            else:
+                from .onnx_models import OnnxCrossEncoder
+
+                onnx_repo = ONNX_RERANKER_MAP.get(self.model_name, self.model_name)
+                self._model = OnnxCrossEncoder(model_repo=onnx_repo)
         return self._model
 
     def rerank(

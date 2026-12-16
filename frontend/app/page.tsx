@@ -231,7 +231,9 @@ export default function HomePage() {
       await refreshStats();
     } catch (err) {
       setError(
-        err instanceof Error ? err.message : "Could not connect to FastAPI backend"
+        err instanceof Error
+          ? `${err.message} — If the backend is hosted on Render free tier, it may take ~45s to wake from sleep; click Search again shortly.`
+          : "Could not connect to FastAPI backend"
       );
     } finally {
       setLoading(false);

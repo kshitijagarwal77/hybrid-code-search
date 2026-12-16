@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: codeatlas-api
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: CODEATLAS_RUNTIME
+        value: onnx
+      - key: HF_HUB_OFFLINE
+        value: "1"

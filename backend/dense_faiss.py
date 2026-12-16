@@ -1,16 +1,25 @@
-"""Dense vector retriever powered by Sentence-Transformers and FAISS IndexFlatIP."""
+"""Dense vector retriever powered by ONNX / Sentence-Transformers and FAISS IndexFlatIP."""
 
 from __future__ import annotations
 
-# Import torch before faiss on macOS arm64 so PyTorch's OpenMP runtime initializes cleanly
-import torch  # noqa: F401
+import os
+from typing import Any
+
+if os.getenv("CODEATLAS_RUNTIME", "onnx") == "torch":
+    # Import torch before faiss on macOS arm64 so PyTorch's OpenMP runtime initializes cleanly
+    import torch  # noqa: F401
+
 import faiss
 import numpy as np
-from sentence_transformers import SentenceTransformer
 
 from .cache import LRUCache
 from .chunker import CodeChunk
 from .sparse_bm25 import RetrievalHit
+
+
+ONNX_BIENCODER_MAP = {
+    "BAAI/bge-small-en-v1.5": "Xenova/bge-small-en-v1.5",
+}
 
 
 class DenseFaissRetriever:
@@ -24,17 +33,26 @@ class DenseFaissRetriever:
     ) -> None:
         self.model_name = model_name
         self.query_instruction = query_instruction
-        self._model: SentenceTransformer | None = None
+        self._model: Any = None
         self._index: faiss.IndexFlatIP | None = None
         self._embeddings: np.ndarray | None = None
         self.query_emb_cache: LRUCache[np.ndarray] = LRUCache(max_entries=cache_max_entries)
 
-    def _get_model(self) -> SentenceTransformer:
+    def _get_model(self) -> Any:
         if self._model is None:
-            self._model = SentenceTransformer(self.model_name)
+            runtime = os.getenv("CODEATLAS_RUNTIME", "onnx").lower()
+            if runtime == "torch":
+                from sentence_transformers import SentenceTransformer
+
+                self._model = SentenceTransformer(self.model_name)
+            else:
+                from .onnx_models import OnnxBiEncoder
+
+                onnx_repo = ONNX_BIENCODER_MAP.get(self.model_name, self.model_name)
+                self._model = OnnxBiEncoder(model_repo=onnx_repo)
         return self._model
 
-    def index(self, chunks: list[CodeChunk], batch_size: int = 32) -> None:
+    def index(self, chunks: list[CodeChunk], batch_size: int = 1) -> None:
         """Encode all code chunks and populate an exact cosine-similarity FAISS index."""
         self.query_emb_cache.clear()
         if not chunks:
