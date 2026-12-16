@@ -1,0 +1,9 @@
+.venv/
+frontend/
+.git/
+__pycache__/
+.pytest_cache/
+.index_cache/
+tests/
+*.log
+.DS_Store

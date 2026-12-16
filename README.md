@@ -1,3 +1,12 @@
+---
+title: CodeAtlas Hybrid Code Search
+emoji: 🔍
+colorFrom: indigo
+colorTo: slate
+sdk: docker
+app_port: 7860
+---
+
 # CodeAtlas — AST-Aware Hybrid Code Search & Neural Reranking Engine
 
 CodeAtlas is a two-stage code and technical documentation retrieval engine combining **AST-aware code chunking**, **identifier-splitting BM25**, **dense FAISS vector search (`BAAI/bge-small-en-v1.5`)**, **Reciprocal Rank Fusion (RRF)**, and **Cross-Encoder reranking (`cross-encoder/ms-marco-MiniLM-L-6-v2`)**.
