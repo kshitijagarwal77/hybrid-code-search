@@ -17,9 +17,30 @@ import {
   Zap,
 } from "lucide-react";
 
-const API_BASE = (
-  process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000"
-).replace(/\/+$/, "");
+function getApiBase(): string {
+  const configured = process.env.NEXT_PUBLIC_API_URL?.trim();
+  if (configured) return configured.replace(/\/+$/, "");
+  if (
+    typeof window !== "undefined" &&
+    !["localhost", "127.0.0.1"].includes(window.location.hostname)
+  ) {
+    return "https://hybrid-code-search-1.onrender.com";
+  }
+  return "http://127.0.0.1:8000";
+}
+
+async function apiFetch(path: string, init?: RequestInit): Promise<Response> {
+  const url = `${getApiBase()}${path}`;
+  try {
+    return await fetch(url, init);
+  } catch (err) {
+    if (url.includes("onrender.com")) {
+      await new Promise((r) => setTimeout(r, 2500));
+      return fetch(url, init);
+    }
+    throw err;
+  }
+}
 
 type RetrievalMode = "hybrid_rerank" | "hybrid_rrf" | "dense" | "bm25";
 
@@ -195,7 +216,7 @@ export default function HomePage() {
 
   async function refreshStats() {
     try {
-      const res = await fetch(`${API_BASE}/stats`);
+      const res = await apiFetch("/stats");
       if (res.ok) {
         setStats(await res.json());
       }
@@ -212,7 +233,7 @@ export default function HomePage() {
     setLoading(true);
     setError(null);
     try {
-      const res = await fetch(`${API_BASE}/search`, {
+      const res = await apiFetch("/search", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -247,7 +268,7 @@ export default function HomePage() {
     setLoading(true);
     setError(null);
     try {
-      const res = await fetch(`${API_BASE}/compare`, {
+      const res = await apiFetch("/compare", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -272,8 +293,8 @@ export default function HomePage() {
     setBenchLoading(true);
     setError(null);
     try {
-      const res = await fetch(
-        forceRun ? `${API_BASE}/benchmarks/run` : `${API_BASE}/benchmarks`,
+      const res = await apiFetch(
+        forceRun ? "/benchmarks/run" : "/benchmarks",
         { method: forceRun ? "POST" : "GET" }
       );
       if (!res.ok) {
@@ -300,7 +321,7 @@ export default function HomePage() {
     try {
       const formData = new FormData();
       formData.append("file", file);
-      const res = await fetch(`${API_BASE}/index/upload`, {
+      const res = await apiFetch("/index/upload", {
         method: "POST",
         body: formData,
       });
@@ -331,7 +352,7 @@ export default function HomePage() {
     setError(null);
     setUploadNotice(null);
     try {
-      const res = await fetch(`${API_BASE}/index`, {
+      const res = await apiFetch("/index", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ target: "sample_repo" }),
